@@ -51,3 +51,10 @@
 ;; (unpin! pinned-package another-pinned-package)
 ;; ...Or *all* packages (NOT RECOMMENDED; will likely break things)
 ;; (unpin! t)
+
+(package! grease
+  :recipe (:host github
+           :repo "mwac-dev/grease.el"))
+
+(package! anki-editor
+  :recipe (:host github :repo "anki-editor/anki-editor"))

@@ -87,3 +87,13 @@
 
 (after! org-download
   (setq org-download-method 'directory))
+
+(use-package! grease
+  :commands (grease-open grease-toggle grease-here)
+  :init
+  (setq grease-show-hidden t)
+  (map! :leader
+        :desc "Open Grease"
+        "." #'grease-open))
+
+(use-package! anki-editor)
