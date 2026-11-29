@@ -8,28 +8,21 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-	output = "eDP-1",
-	mode = "preferred",
-	position = "auto",
-	scale = "auto",
-})
 
--- check `hyprctl monitors`
-hl.monitor({
-	output = "DP-2",
-	mode = "preferred",
-	position = "auto",
-	scale = 1,
-	mirror = "eDP-1",
-})
+-- MONITORS
+require("monitors")
+-- hl.monitor({
+--     output = "",
+--     mode = "preferred",
+--     position = "auto",
+--     scale = "auto",
+-- })
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 local terminal = "ghostty"
-local fileManager = "dolphin"
 local menu = "wofi --show drun"
 
 -------------------
@@ -244,11 +237,8 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- dwindle
-hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -263,11 +253,37 @@ for i = 1, 10 do
 	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
+-- Vim-style window focus
+local directions = {
+    h = "left",
+    j = "down",
+    k = "up",
+    l = "right",
+}
+
+for key, direction in pairs(directions) do
+    -- Change window focus
+    hl.bind("SUPER + " .. key, hl.dsp.focus({
+        direction = direction
+    }))
+
+    -- Move window
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({
+        direction = direction
+    }))
+end
+
 -- emacs
 hl.bind("SUPER + E", hl.dsp.exec_cmd('emacsclient -c -a ""'))
+hl.bind("SUPER + SHIFT + E",
+    hl.dsp.exec_cmd("emacsclient -e '(kill-emacs)' && emacs --daemon")
+)
 
--- logout
-hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("uwsm stop"))
+-- Lock screen
+hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+
+-- Logout
+hl.bind("SUPER + SHIFT + ESCAPE", hl.dsp.exec_cmd("uwsm stop"))
 
 -- Special workspace (scratchpad)
 -- hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
