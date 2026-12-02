@@ -97,3 +97,5 @@
         "." #'grease-open))
 
 (use-package! anki-editor)
+(after! anki-editor
+  (setq anki-editor-latex-style 'mathjax))

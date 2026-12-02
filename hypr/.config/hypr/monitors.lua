@@ -11,9 +11,9 @@ hl.monitor(laptop)
 -- Main monitor
 hl.monitor({
     output = "DP-2",
-    mode = "preferred",
+    mode = "2560x1440@120",
     position = "auto",
-    scale = 1,
+    scale = 1.25,
 })
 
 -- Fallback for other monitors

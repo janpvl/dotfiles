@@ -283,7 +283,7 @@ hl.bind("SUPER + SHIFT + E",
 hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 
 -- Logout
-hl.bind("SUPER + SHIFT + ESCAPE", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind("SUPER + CTRL + Escape", hl.dsp.exit())
 
 -- Special workspace (scratchpad)
 -- hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
